@@ -284,7 +284,7 @@
             answer.value = "";
         }
 
-        // --- STUDENT SUBMIT ANSWER ---
+        // --- STUDENT SUBMIT ANSWER (SCORE HIDDEN FROM STUDENT) ---
         function submitAnswer() {
             if (i >= test.length) return; // Prevent submission after test ends
 
@@ -314,10 +314,11 @@
                     localStorage.setItem("students", JSON.stringify(students));
                 }
 
-                question.innerText = "Test Completed!";
+                // 🌟 MODIFICATION: Hide score from student and display a confirmation message
+                question.innerText = "Test Completed! Your result has been recorded.";
                 answer.classList.add("hidden");
-                feedback.innerHTML = `<h3>Your Score: ${score * 10}/100</h3>
-                                      <p>You can now click 'Exit' or take another test.</p>`;
+                feedback.innerHTML = `<p>Click 'Exit' to return to the main menu. Your teacher can view your results.</p>`;
+
 
                 // Change submit button to indicate end
                 document.querySelector('#testBox button.green').innerText = "Test Finished";
@@ -406,7 +407,6 @@
             }
         }
 
-        // --- FIX IMPLEMENTED HERE (Question Bank Indexing) ---
         function showTeacherQuestions() {
             // Show first 400 questions (Indefinite and Continuous) for reliable editing
             const questionsToShow = bank.slice(0, 400);
